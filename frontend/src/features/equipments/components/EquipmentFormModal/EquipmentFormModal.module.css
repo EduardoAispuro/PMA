@@ -1,0 +1,27 @@
+.formGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field { display: grid; gap: 6px; font-size: 14px; color: #0f172a; }
+.span2 { grid-column: span 2; }
+
+/* Secciones para agrupar campos y reservar espacio para inputs "Otro" */
+.section { grid-column: span 2; padding: 12px; border: 1px solid #e2e8f0; border-radius: 8px; background: #ffffff; }
+.sectionTitle { font-weight: 600; font-size: 14px; color: #334155; margin: 0 0 8px 0; }
+.sectionGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.inlineRow { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.reserve { min-height: 40px; }
+.hidden { visibility: hidden; pointer-events: none; }
+
+/* Chips input */
+.chips { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px; min-height: 44px; border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; cursor: text; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 999px; background: #eef2ff; color: #3730a3; font-size: 12px; border: 1px solid #c7d2fe; }
+.chipLabel { line-height: 1; }
+.chipRemove { appearance: none; border: none; background: transparent; color: #4f46e5; cursor: pointer; font-size: 14px; padding: 0 2px; }
+.chipRemove:hover { color: #1d4ed8; }
+.chipInput { flex: 1; min-width: 160px; border: none; outline: none; font-size: 14px; padding: 4px; }
+
+@media (max-width: 700px) {
+  .formGrid { grid-template-columns: 1fr; }
+  .span2 { grid-column: span 1; }
+  .section { grid-column: span 1; }
+  .sectionGrid { grid-template-columns: 1fr; }
+  .inlineRow { grid-template-columns: 1fr; }
+}

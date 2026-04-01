@@ -1,0 +1,18 @@
+# 1) Copy scripts into the container /tmp
+docker cp "d:\Proyectos\Proyecto Migrado\fastapi\backend\scripts\add_nivel_uso_to_departments.sql" proyectomigrado-postgres-1:/tmp/add_nivel_uso_to_departments.sql
+docker cp "d:\Proyectos\Proyecto Migrado\fastapi\backend\scripts\backfill_positions_usage_from_equipments.sql" proyectomigrado-postgres-1:/tmp/backfill_positions_usage_from_equipments.sql
+docker cp "d:\Proyectos\Proyecto Migrado\fastapi\backend\scripts\backfill_departments_usage_from_assignments.sql" proyectomigrado-postgres-1:/tmp/backfill_departments_usage_from_assignments.sql
+docker cp "d:\Proyectos\Proyecto Migrado\fastapi\backend\scripts\add_ultimo_mantenimiento_to_equipments.sql" proyectomigrado-postgres-1:/tmp/add_ultimo_mantenimiento_to_equipments.sql
+
+# 2) Add departments.nivel_uso
+docker exec -i proyectomigrado-postgres-1 psql -U root -d filavirtual -f /tmp/add_nivel_uso_to_departments.sql
+
+# 3) Backfill positions.nivel_uso (you already ran this; the command here is for completeness)
+docker exec -i proyectomigrado-postgres-1 psql -U root -d filavirtual -f /tmp/backfill_positions_usage_from_equipments.sql
+
+# 4) Backfill departments.nivel_uso (this script includes its own summary in a single statement)
+docker exec -i proyectomigrado-postgres-1 psql -U root -d filavirtual -f /tmp/backfill_departments_usage_from_assignments.sql
+
+# 5) Add equipments.ultimo_mantenimiento_at (safe if already exists)
+docker cp "d:\Proyectos\Proyecto Migrado\fastapi\backend\scripts\add_ultimo_mantenimiento_to_equipments.sql" proyectomigrado-postgres-1:/tmp/add_ultimo_mantenimiento_to_equipments.sql
+docker exec -i proyectomigrado-postgres-1 psql -U root -d filavirtual -f /tmp/add_ultimo_mantenimiento_to_equipments.sql

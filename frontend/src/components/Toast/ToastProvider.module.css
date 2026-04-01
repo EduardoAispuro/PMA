@@ -1,0 +1,8 @@
+.container { position: fixed; top: 16px; right: 16px; display: flex; flex-direction: column; gap: 8px; z-index: 9999; }
+.toast { display: inline-flex; align-items: center; gap: 10px; background: #fff; border: 1px solid rgba(0,0,0,0.12); box-shadow: var(--shadow-1); border-radius: 8px; padding: 8px 10px; color: var(--color-text); }
+.msg { font-size: 14px; }
+.action { border: none; background: transparent; color: #2563eb; font-weight: 600; cursor: pointer; }
+.close { border: none; background: transparent; color: #64748b; font-size: 16px; cursor: pointer; }
+.info { border-left: 4px solid #3b82f6; }
+.success { border-left: 4px solid #16a34a; }
+.error { border-left: 4px solid #dc2626; }
